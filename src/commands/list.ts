@@ -1,5 +1,5 @@
 import chalk from 'chalk';
-import { findAllSkills } from '../utils/skills.js';
+import { findAllRuntimeSkillsRecursive } from '../utils/skills.js';
 
 /**
  * List all installed skills
@@ -7,7 +7,7 @@ import { findAllSkills } from '../utils/skills.js';
 export function listSkills(): void {
   console.log(chalk.bold('Available Skills:\n'));
 
-  const skills = findAllSkills();
+  const skills = findAllRuntimeSkillsRecursive();
 
   if (skills.length === 0) {
     console.log('No skills installed.\n');

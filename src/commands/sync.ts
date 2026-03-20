@@ -3,7 +3,7 @@ import { dirname, basename } from 'path';
 import chalk from 'chalk';
 import { checkbox } from '@inquirer/prompts';
 import { ExitPromptError } from '@inquirer/core';
-import { findAllSkills } from '../utils/skills.js';
+import { findAllRuntimeSkillsRecursive } from '../utils/skills.js';
 import { generateSkillsXml, replaceSkillsSection, parseCurrentSkills, removeSkillsSection } from '../utils/agents-md.js';
 import type { Skill } from '../types.js';
 
@@ -35,7 +35,7 @@ export async function syncAgentsMd(options: SyncOptions = {}): Promise<void> {
     console.log(chalk.dim(`Created ${outputPath}`));
   }
 
-  let skills = findAllSkills();
+  let skills = findAllRuntimeSkillsRecursive();
 
   if (skills.length === 0) {
     console.log('No skills installed. Install skills first:');

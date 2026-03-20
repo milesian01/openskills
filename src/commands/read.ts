@@ -1,5 +1,5 @@
 import { readFileSync } from 'fs';
-import { findSkill } from '../utils/skills.js';
+import { findRuntimeSkillRecursive } from '../utils/skills.js';
 import { normalizeSkillNames } from '../utils/skill-names.js';
 
 /**
@@ -15,7 +15,7 @@ export function readSkill(skillNames: string[] | string): void {
   const missing = [];
 
   for (const name of names) {
-    const skill = findSkill(name);
+    const skill = findRuntimeSkillRecursive(name);
     if (!skill) {
       missing.push(name);
       continue;
